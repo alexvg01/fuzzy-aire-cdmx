@@ -1,7 +1,7 @@
-# Guion del video — demostración (< 5 min)
+# Guion del video (< 5 min)
 
 **Proyecto:** Sistema de inferencia difusa para la calidad del aire en la CDMX
-**Formato sugerido:** grabación de pantalla de la demo (`docs/index.html` /
+**Formato sugerido:** grabación de pantalla de la aplicación (`docs/index.html` /
 `alexvg01.github.io/fuzzy-aire-cdmx`) + voz en off. Tiempo objetivo: 4:30.
 
 ---
@@ -15,14 +15,14 @@ según el grupo expuesto, usando datos abiertos reales de la CDMX.»
 
 ### 0:30 – 1:10 · El modelo
 **Mostrar:** figura de funciones de membresía y la tabla de reglas (o la sección "¿Por qué?"
-de la demo).
+de la aplicación).
 **Decir:** «Cada contaminante se describe con términos difusos —Baja, Media, Alta— mediante
 funciones de membresía. El conocimiento está en una tabla de **18 reglas**; por ejemplo:
 *si O₃ es Alta y PM₂.₅ es Media, el riesgo es Muy alto*. El motor es un sistema **Mamdani
 implementado desde cero**, sin ChatGPT ni APIs.»
 
-### 1:10 – 3:00 · Demostración en vivo (lo central)
-**Mostrar:** la demo; ir moviendo los sliders y usando los presets.
+### 1:10 – 3:00 · La aplicación en vivo (lo central)
+**Mostrar:** la aplicación; ir moviendo los sliders y usando los presets.
 1. **Día limpio** (preset): O₃ 12, PM₂.₅ 10 → «Buena». Señalar el medidor en verde.
 2. **Pico de ozono** (preset, 2022-05-21): O₃ 67.4 → sube a «Muy mala». Señalar cómo se
    activa la regla de O₃ Alta en el panel "¿Por qué?".
@@ -45,7 +45,7 @@ supiera de esos eventos. Es una validación externa de su comportamiento.»
 
 ### 4:00 – 4:30 · Implementación, limitaciones y cierre
 **Mostrar:** el repositorio de GitHub (estructura) y el Colab.
-**Decir:** «Todo está en Python con NumPy, más una demo web en JavaScript; el código, los
+**Decir:** «Todo está en Python con NumPy, más una aplicación web en JavaScript; el código, los
 datos y el cuaderno de Colab están en el repositorio. Como limitación, trabajamos con
 promedios diarios, que suavizan los picos horarios del ozono. En conclusión, demostramos que
 una técnica de IA —la lógica difusa— puede aplicarse a información real para comunicar el

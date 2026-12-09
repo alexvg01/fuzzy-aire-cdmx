@@ -6,7 +6,7 @@ ChatGPT, LLMs ni APIs de IA), sobre **datos abiertos reales** de la red RAMA de 
 
 > **Proyecto Final — Sistemas Inteligentes · Grupo 1754 · FES Acatlán, UNAM**
 
-🔗 **Demo interactiva:** https://alexvg01.github.io/fuzzy-aire-cdmx/
+🔗 **Aplicación interactiva:** https://alexvg01.github.io/fuzzy-aire-cdmx/
 
 ---
 
@@ -21,6 +21,9 @@ recomendación para todos**, sin distinguir a los grupos sensibles.
 Un sistema difuso que **combina O₃ y PM₂.₅** de forma continua y **personaliza** el riesgo
 según la sensibilidad del grupo expuesto, entregando un riesgo 0–100, una categoría y una
 recomendación de salud.
+
+> Da continuidad al trabajo del equipo sobre lógica difusa en la exposición del **tema e)** del
+> curso, «Lógica difusa, razonamiento con sentido común y creatividad» (Revista IA).
 
 | Entrada | Universo | Términos |
 |---|---|---|
@@ -46,7 +49,7 @@ python src/figuras.py          # valida sobre 3,073 días y genera las figuras e
 python -m pytest tests/ -q     # (o) python tests/casos_prueba.py  -> casos de prueba
 ```
 
-La demo web (`docs/index.html`) es estática: ábrela en el navegador o publícala con GitHub
+La aplicación web (`docs/index.html`) es estática: ábrela en el navegador o publícala con GitHub
 Pages (*Settings → Pages → Branch main → /docs*).
 
 ---
@@ -69,7 +72,7 @@ fuzzy-aire-cdmx/
 │   └── resultados_fuzzy.csv                      # salida del sistema por día
 ├── figs/                   # figuras generadas
 └── docs/
-    └── index.html          # demo interactiva (GitHub Pages)
+    └── index.html          # aplicación interactiva (GitHub Pages)
 ```
 
 ---
