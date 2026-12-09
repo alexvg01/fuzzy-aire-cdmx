@@ -6,17 +6,17 @@
 <title>Sistema difuso de calidad del aire — CDMX</title>
 <style>
   :root{
-    --navy:#1B3A6B; --navy2:#2E4F7E; --gold:#9C7A3C;
-    --ink:#1f2630; --muted:#5a6675; --line:#e6e9f0; --bg:#f4f6fa; --card:#fff;
+    --navy:#2A1440; --navy2:#5B3A82; --gold:#E8913A;
+    --ink:#1f1b24; --muted:#645a70; --line:#ded6e6; --bg:#faf7fc; --card:#fff;
     --buena:#00a651; --acept:#ffd500; --mala:#f7941d; --muy:#ed1c24; --ext:#7d287d;
   }
   *{box-sizing:border-box; margin:0; padding:0}
   body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
        background:var(--bg); color:var(--ink); line-height:1.5}
   header{background:var(--navy); color:#fff; padding:16px 22px; border-bottom:4px solid var(--gold)}
-  header .k{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#b9c6dd; font-weight:600}
+  header .k{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#c9b3e0; font-weight:600}
   header h1{font-size:20px; font-weight:800; margin-top:2px}
-  header p{font-size:12.5px; color:#dbe4f1; margin-top:2px}
+  header p{font-size:12.5px; color:#ece0f5; margin-top:2px}
   .main{max-width:1060px; margin:18px auto; padding:0 16px; display:grid;
         grid-template-columns:340px 1fr; gap:18px}
   @media(max-width:820px){.main{grid-template-columns:1fr}}
@@ -29,7 +29,7 @@
   .ctl .val{font-variant-numeric:tabular-nums; font-weight:800; color:var(--navy); font-size:15px}
   .ctl .val small{color:var(--muted); font-weight:500; font-size:12px}
   input[type=range]{width:100%; height:7px; -webkit-appearance:none; appearance:none;
-    background:linear-gradient(90deg,#cfe0f0,#9fb8d6); border-radius:6px; outline:none}
+    background:linear-gradient(90deg,#e4d4f2,#c9a9e8); border-radius:6px; outline:none}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px;
     border-radius:50%; background:var(--navy); border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.3); cursor:pointer}
   input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--navy);
@@ -65,7 +65,9 @@
   .rules .r{font-size:12px; padding:7px 10px; background:var(--bg); border-radius:7px; margin-bottom:6px;
     display:flex; justify-content:space-between; gap:10px}
   .rules .r span{color:var(--navy); font-weight:600}
-  .foot{max-width:1060px; margin:6px auto 30px; padding:0 16px; font-size:11.5px; color:var(--muted)}
+  .foot{max-width:1060px; margin:6px auto 34px; padding:14px 16px 0; border-top:2px solid var(--line)}
+  .foot .equipo{font-size:12px; color:var(--muted); margin-bottom:9px}
+  .foot .fuente{font-size:14.5px; color:var(--ink); line-height:1.55}
   .foot b{color:var(--navy)}
 </style>
 </head>
@@ -134,9 +136,8 @@
 </div>
 
 <div class="foot">
-  <b>Datos:</b> Red Automática de Monitoreo Atmosférico (RAMA) · SEDEMA-CDMX · CC-BY-4.0 ·
-  <b>Técnica:</b> sistema de inferencia difusa tipo Mamdani (18 reglas) implementado desde cero.<br>
-  <b>Equipo:</b> Martínez Hernández Ricardo Ramón · Toledo Hernández Misael · Villalobos Gonzalez Alejandro · Proyecto Final, Grupo 1754.
+  <div class="equipo"><b>Equipo:</b> Martínez Hernández Ricardo Ramón · Toledo Hernández Misael · Villalobos Gonzalez Alejandro · Proyecto Final, Grupo 1754.</div>
+  <div class="fuente"><b>Datos:</b> Red Automática de Monitoreo Atmosférico (RAMA) · SEDEMA-CDMX · CC-BY-4.0 · <b>Técnica:</b> sistema de inferencia difusa tipo Mamdani (18 reglas) implementado desde cero.</div>
 </div>
 
 <script>
