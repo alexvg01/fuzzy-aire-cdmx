@@ -1,0 +1,186 @@
+{
+ "casos": [
+  {
+   "nombre": "Buena calidad del aire",
+   "fecha": "—",
+   "o3": 12.0,
+   "pm": 10.0,
+   "grupo": "General",
+   "riesgo": 9.3,
+   "categoria": "Buena",
+   "reco": "Calidad del aire buena. Disfruta las actividades al aire libre.",
+   "dom": "SI O3=Baja Y PM25=Baja Y Sensibilidad=General ENTONCES Riesgo=Bueno",
+   "act": 1.0
+  },
+  {
+   "nombre": "Calidad aceptable",
+   "fecha": "—",
+   "o3": 30.0,
+   "pm": 20.0,
+   "grupo": "General",
+   "riesgo": 24.4,
+   "categoria": "Aceptable",
+   "reco": "Calidad aceptable. Las personas sensibles pueden hacer actividades al aire libre, considerando descansos.",
+   "dom": "SI O3=Media Y PM25=Baja Y Sensibilidad=General ENTONCES Riesgo=Moderado",
+   "act": 0.3846
+  },
+  {
+   "nombre": "Mala (ambos contaminantes)",
+   "fecha": "—",
+   "o3": 45.0,
+   "pm": 42.0,
+   "grupo": "General",
+   "riesgo": 58.9,
+   "categoria": "Mala",
+   "reco": "Mala calidad del aire. Reduce las actividades físicas intensas al aire libre; los grupos sensibles deben limitar la exposición.",
+   "dom": "SI O3=Media Y PM25=Media Y Sensibilidad=General ENTONCES Riesgo=Alto",
+   "act": 0.4615
+  },
+  {
+   "nombre": "Pico de ozono primaveral",
+   "fecha": "2022-05-21",
+   "o3": 67.4,
+   "pm": 39.0,
+   "grupo": "General",
+   "riesgo": 75.3,
+   "categoria": "Muy mala",
+   "reco": "Muy mala. Evita las actividades al aire libre; los grupos sensibles deben permanecer en interiores.",
+   "dom": "SI O3=Alta Y PM25=Media Y Sensibilidad=General ENTONCES Riesgo=MuyAlto",
+   "act": 0.9444
+  },
+  {
+   "nombre": "Contingencia por PM2.5 (general)",
+   "fecha": "2019-05-13",
+   "o3": 55.1,
+   "pm": 78.9,
+   "grupo": "General",
+   "riesgo": 92.9,
+   "categoria": "Extremadamente mala",
+   "reco": "Extremadamente mala. Evita toda actividad al aire libre y mantén cerradas puertas y ventanas.",
+   "dom": "SI O3=Alta Y PM25=Alta Y Sensibilidad=General ENTONCES Riesgo=Extremo",
+   "act": 0.8067
+  },
+  {
+   "nombre": "Mismo aire que el caso 2, grupo sensible",
+   "fecha": "—",
+   "o3": 30.0,
+   "pm": 20.0,
+   "grupo": "Sensible",
+   "riesgo": 45.4,
+   "categoria": "Mala",
+   "reco": "Mala calidad del aire. Reduce las actividades físicas intensas al aire libre; los grupos sensibles deben limitar la exposición.",
+   "dom": "SI O3=Media Y PM25=Baja Y Sensibilidad=Sensible ENTONCES Riesgo=Alto",
+   "act": 0.3846
+  }
+ ],
+ "reglas": [
+  [
+   "Baja",
+   "Baja",
+   "General",
+   "Bueno"
+  ],
+  [
+   "Baja",
+   "Baja",
+   "Sensible",
+   "Moderado"
+  ],
+  [
+   "Baja",
+   "Media",
+   "General",
+   "Moderado"
+  ],
+  [
+   "Baja",
+   "Media",
+   "Sensible",
+   "Alto"
+  ],
+  [
+   "Baja",
+   "Alta",
+   "General",
+   "Alto"
+  ],
+  [
+   "Baja",
+   "Alta",
+   "Sensible",
+   "MuyAlto"
+  ],
+  [
+   "Media",
+   "Baja",
+   "General",
+   "Moderado"
+  ],
+  [
+   "Media",
+   "Baja",
+   "Sensible",
+   "Alto"
+  ],
+  [
+   "Media",
+   "Media",
+   "General",
+   "Alto"
+  ],
+  [
+   "Media",
+   "Media",
+   "Sensible",
+   "MuyAlto"
+  ],
+  [
+   "Media",
+   "Alta",
+   "General",
+   "MuyAlto"
+  ],
+  [
+   "Media",
+   "Alta",
+   "Sensible",
+   "Extremo"
+  ],
+  [
+   "Alta",
+   "Baja",
+   "General",
+   "Alto"
+  ],
+  [
+   "Alta",
+   "Baja",
+   "Sensible",
+   "MuyAlto"
+  ],
+  [
+   "Alta",
+   "Media",
+   "General",
+   "MuyAlto"
+  ],
+  [
+   "Alta",
+   "Media",
+   "Sensible",
+   "Extremo"
+  ],
+  [
+   "Alta",
+   "Alta",
+   "General",
+   "Extremo"
+  ],
+  [
+   "Alta",
+   "Alta",
+   "Sensible",
+   "Extremo"
+  ]
+ ]
+}
