@@ -29,8 +29,9 @@ implementado desde cero**, sin ChatGPT ni APIs.»
 3. **Contingencia** (preset, 2019-05-13): O₃ 55, PM₂.₅ 79 → «Extremadamente mala» (92.9).
    **Mostrar la traza**: fuzzificación (O₃ Alta 80 %, PM₂.₅ Alta 97 %), regla activa y el
    **centroide** en la gráfica.
-4. **Grupo sensible**: con el mismo aire, mover el slider de sensibilidad a "Sensible" y
-   mostrar cómo el riesgo **sube de categoría** (p. ej. de Aceptable a Mala). Este es el valor
+4. **Grupo sensible**: con el mismo aire, mover el slider a "Sensible" —personas con asma, niñez
+   o personas mayores— y mostrar cómo el riesgo **sube de categoría** (p. ej. de Aceptable a
+   Mala). Señalar que la app explica a qué población corresponde cada grupo. Este es el valor
    agregado frente al índice oficial.
 **Decir (mientras):** «El sistema combina ambos contaminantes de forma continua y explica su
 decisión paso a paso: fuzzifica las entradas, dispara las reglas, agrega y defuzzifica con el
