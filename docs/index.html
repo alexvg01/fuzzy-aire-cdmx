@@ -37,6 +37,8 @@
   input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--navy);
     border:3px solid #fff; cursor:pointer}
   .sens-lab{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:3px}
+  .sensdesc{margin-top:10px; font-size:12px; line-height:1.5; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:10px 12px}
+  .sensdesc b{color:var(--navy)}
   .presets{margin-top:6px}
   .presets .lbl{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px}
   .pbtn{display:block; width:100%; text-align:left; background:var(--bg); border:1px solid var(--line);
@@ -97,6 +99,7 @@
       <div class="top"><label>Sensibilidad del grupo</label><div class="val"><span id="snv">General</span></div></div>
       <input type="range" id="sn" min="0" max="10" value="2" step="0.5">
       <div class="sens-lab"><span>Población general</span><span>Grupo sensible</span></div>
+      <div class="sensdesc" id="sensdesc"></div>
     </div>
     <div class="presets">
       <div class="lbl">Días reales de ejemplo</div>
@@ -187,13 +190,20 @@ const CATS=[[0,20,'Buena','#00a651','Calidad del aire buena. Disfruta las activi
  [83,101,'Extremadamente mala','#7d287d','Extremadamente mala. Evita toda actividad al aire libre y mantén cerradas puertas y ventanas.']];
 function categoria(r){ for(const c of CATS) if(r>=c[0]&&r<c[1]) return c; return CATS[4]; }
 const TERMCOL={Bueno:'#00a651',Moderado:'#d9ad00',Alto:'#f7941d',MuyAlto:'#ed1c24',Extremo:'#7d287d'};
+const SENSDESC={
+  General:"<b>Población general:</b> personas adultas sanas, sin enfermedades respiratorias ni cardíacas. Toleran mejor la contaminación.",
+  Mixto:"<b>Grupo mixto:</b> población promedio, que incluye tanto personas sanas como una parte susceptible.",
+  Sensible:"<b>Grupos sensibles:</b> personas con asma severo u otras enfermedades respiratorias o cardíacas, niñas y niños, personas mayores y embarazadas. Reaccionan a niveles más bajos de contaminación."
+};
 
 // ===================== UI =====================
 const $=id=>document.getElementById(id);
 function render(){
   const o3=parseFloat($('o3').value), pm=parseFloat($('pm').value), sn=parseFloat($('sn').value);
   $('o3v').textContent=o3.toFixed(1); $('pmv').textContent=pm.toFixed(1);
-  $('snv').textContent = sn<3?'General':(sn>6?'Sensible':'Mixto');
+  const grp = sn<3?'General':(sn>6?'Sensible':'Mixto');
+  $('snv').textContent = grp;
+  $('sensdesc').innerHTML = SENSDESC[grp];
   const res=inferir(o3,pm,sn), r=res.crisp, cat=categoria(r);
   $('rnum').textContent=r.toFixed(1);
   $('rchip').textContent=cat[2]; $('rchip').style.background=cat[3];
