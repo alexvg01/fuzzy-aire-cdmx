@@ -73,6 +73,31 @@
   .foot .equipo{font-size:12px; color:var(--muted); margin-bottom:9px}
   .foot .fuente{font-size:14.5px; color:var(--ink); line-height:1.55}
   .foot b{color:var(--navy)}
+  /* ---- aviso de video ---- */
+  html{scroll-behavior:smooth}
+  .announce{display:flex; align-items:center; gap:10px; justify-content:center; text-align:center;
+    background:linear-gradient(90deg,var(--gold),#f2a862); color:#2A1440;
+    font-size:13.5px; font-weight:600; padding:10px 18px; text-decoration:none}
+  .announce .ic{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px;
+    border-radius:50%; background:var(--navy); color:var(--gold); font-size:10px; flex:0 0 auto}
+  .announce u{font-weight:800; text-underline-offset:2px}
+  .announce:hover u{opacity:.72}
+  @media(max-width:560px){.announce{font-size:12px; padding:9px 12px}}
+  #video{scroll-margin-top:14px}
+  .videocard{transition:box-shadow .55s ease, border-color .55s ease}
+  .videocard.seen{border-color:var(--gold); box-shadow:0 0 0 3px rgba(232,145,58,.33), 0 12px 30px rgba(42,20,64,.14)}
+  .vbadge{display:inline-block; margin-left:8px; background:var(--gold); color:#2A1440; font-size:10px;
+    font-weight:800; padding:2px 8px; border-radius:10px; letter-spacing:.03em; vertical-align:middle; text-transform:none}
+  .fab{position:fixed; right:18px; bottom:18px; z-index:60; display:inline-flex; align-items:center; gap:8px;
+    background:var(--navy); color:#fff; font-weight:700; font-size:13.5px; padding:12px 18px; border-radius:30px;
+    text-decoration:none; border:2px solid var(--gold); box-shadow:0 6px 20px rgba(42,20,64,.42);
+    transition:opacity .3s ease, transform .3s ease; animation:fabpulse 2.3s ease-in-out 3}
+  .fab .ic{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px;
+    border-radius:50%; background:var(--gold); color:var(--navy); font-size:10px}
+  .fab:hover{transform:translateY(-2px)}
+  .fab.hide{opacity:0; transform:translateY(24px); pointer-events:none}
+  @keyframes fabpulse{0%,100%{box-shadow:0 6px 20px rgba(42,20,64,.42)} 50%{box-shadow:0 7px 26px rgba(232,145,58,.72)}}
+  @media(prefers-reduced-motion:reduce){.fab{animation:none} html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -82,6 +107,11 @@
   <p>Proyecto Final — lógica difusa (Mamdani) sobre datos abiertos reales. Mueve los controles para ver la inferencia en vivo.</p>
   <div class="creditos"><b>Equipo:</b> Martínez Hernández Ricardo Ramón · Toledo Hernández Misael · Villalobos Gonzalez Alejandro &nbsp;·&nbsp; <b>Profesor:</b> Javier Rosas Hernández</div>
 </header>
+
+<a class="announce" href="#video">
+  <span class="ic">▶</span>
+  <span>Este proyecto incluye un <b>video de presentación</b> (5 min) — <u>verlo ahora</u></span>
+</a>
 
 <div class="main">
   <!-- CONTROLES -->
@@ -141,9 +171,9 @@
   </div>
 </div>
 
-<div style="max-width:1060px;margin:0 auto 18px;padding:0 16px">
-  <div class="card">
-    <h2>Video del proyecto</h2>
+<div id="video" style="max-width:1060px;margin:0 auto 18px;padding:0 16px">
+  <div class="card videocard">
+    <h2>▶ Video del proyecto <span class="vbadge">4:57 min</span></h2>
     <video controls preload="metadata" style="width:100%;border-radius:11px;background:#000;display:block">
       <source src="video-proyecto.mp4" type="video/mp4">
       Tu navegador no puede reproducir el video. <a href="video-proyecto.mp4">Descárgalo aquí</a>.
@@ -155,6 +185,8 @@
 <div class="foot">
   <div class="fuente"><b>Datos:</b> Red Automática de Monitoreo Atmosférico (RAMA) · SEDEMA-CDMX · CC-BY-4.0 · <b>Técnica:</b> sistema de inferencia difusa tipo Mamdani (18 reglas) implementado desde cero, retomando los fundamentos de lógica difusa expuestos por el equipo en el tema e) del curso.</div>
 </div>
+
+<a class="fab" id="fab" href="#video" aria-label="Ver el video del proyecto"><span class="ic">▶</span> Ver video</a>
 
 <script>
 // ===================== MOTOR DIFUSO (port de fuzzy.py) =====================
@@ -272,6 +304,18 @@ document.querySelectorAll('.pbtn').forEach(b=>b.addEventListener('click',()=>{
 // scale canvas for crispness
 const cv=$('agg'); cv.width=760; cv.height=230;
 render();
+// ---- aviso de video: resaltar al llegar + boton flotante ----
+(function(){
+  const sec=$('video'), fab=$('fab'); if(!sec) return;
+  const card=sec.querySelector('.videocard');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ card&&card.classList.add('seen'); fab&&fab.classList.add('hide'); }
+      else if(fab){ fab.classList.remove('hide'); }
+    }),{threshold:0.3});
+    io.observe(sec);
+  }
+})();
 </script>
 </body>
 </html>
