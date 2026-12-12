@@ -8,6 +8,10 @@ ChatGPT, LLMs ni APIs de IA), sobre **datos abiertos reales** de la red RAMA de 
 
 🔗 **Aplicación interactiva:** https://alexvg01.github.io/fuzzy-aire-cdmx/
 
+📓 **Cuaderno ejecutable (Google Colab):** [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alexvg01/fuzzy-aire-cdmx/blob/main/notebooks/Aire_Difuso_CDMX.ipynb) — ábrelo y pulsa *Entorno de ejecución → Ejecutar todo*; descarga los datos solo.
+
+🎬 **Video de presentación (5 min):** en la [aplicación](https://alexvg01.github.io/fuzzy-aire-cdmx/#video) o en `docs/video-proyecto.mp4`
+
 ---
 
 ## El problema
@@ -38,6 +42,10 @@ El motor ejecuta: **fuzzificación → evaluación de 18 reglas (AND = mín) →
 ---
 
 ## Cómo correr
+
+**Lo más rápido — Google Colab:** pulsa el botón _Abrir en Colab_ de arriba y luego *Entorno de ejecución → Ejecutar todo*. No instala nada en tu equipo; el cuaderno descarga los datos del repo automáticamente.
+
+O localmente:
 
 ```bash
 git clone https://github.com/alexvg01/fuzzy-aire-cdmx.git

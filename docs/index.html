@@ -98,6 +98,27 @@
   .fab.hide{opacity:0; transform:translateY(24px); pointer-events:none}
   @keyframes fabpulse{0%,100%{box-shadow:0 6px 20px rgba(42,20,64,.42)} 50%{box-shadow:0 7px 26px rgba(232,145,58,.72)}}
   @media(prefers-reduced-motion:reduce){.fab{animation:none} html{scroll-behavior:auto}}
+  /* ---- entregables ---- */
+  #entregables{scroll-margin-top:14px}
+  .ent-sub{font-size:13px; color:var(--muted); margin:-4px 0 14px}
+  .gh-btn{display:flex; align-items:center; gap:14px; background:var(--navy); color:#fff;
+    border:2px solid var(--gold); border-radius:12px; padding:15px 18px; text-decoration:none;
+    margin-bottom:16px; transition:.15s}
+  .gh-btn:hover{transform:translateY(-1px); box-shadow:0 8px 22px rgba(42,20,64,.3)}
+  .gh-btn svg{flex:0 0 auto}
+  .gh-btn .t{display:flex; flex-direction:column; line-height:1.3; flex:1}
+  .gh-btn .t b{font-size:15px}
+  .gh-btn .t small{font-size:12px; color:#cdbbe4; font-weight:400}
+  .gh-btn .arrow{font-size:20px; color:var(--gold); font-weight:700}
+  .ent-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:11px}
+  @media(max-width:720px){.ent-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.ent-grid{grid-template-columns:1fr}}
+  .ent{display:block; background:var(--bg); border:1px solid var(--line); border-radius:11px;
+    padding:13px 14px; text-decoration:none; color:var(--ink); transition:.13s}
+  .ent:hover{border-color:var(--navy2); background:#f1ebf7}
+  .ent .ic{font-size:18px}
+  .ent b{display:block; font-size:13.5px; color:var(--navy); margin:3px 0 1px}
+  .ent small{font-size:11.5px; color:var(--muted)}
 </style>
 </head>
 <body>
@@ -113,7 +134,7 @@
   <span>Este proyecto incluye un <b>video de presentación</b> (5 min) — <u>verlo ahora</u></span>
 </a>
 
-<div class="main">
+<div class="main" id="app">
   <!-- CONTROLES -->
   <div class="card">
     <h2>Entradas</h2>
@@ -167,6 +188,26 @@
         <div class="gv" id="gSN"></div>
       </div>
       <div class="rules" id="rules" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+
+<div id="entregables" style="max-width:1060px;margin:0 auto 18px;padding:0 16px">
+  <div class="card">
+    <h2>Entregables del proyecto</h2>
+    <p class="ent-sub">Todo lo que pide la rúbrica, accesible y de solo lectura (ver y descargar, sin editar).</p>
+    <a class="gh-btn" href="https://github.com/alexvg01/fuzzy-aire-cdmx" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="t"><b>Ver todo en GitHub</b><small>Repositorio completo: código, datos, cuaderno, documento y video</small></span>
+      <span class="arrow">→</span>
+    </a>
+    <div class="ent-grid">
+      <a class="ent" href="trabajo-escrito.pdf" target="_blank" rel="noopener"><span class="ic">📄</span><b>Trabajo escrito</b><small>Documento en PDF · 8 secciones</small></a>
+      <a class="ent" href="https://colab.research.google.com/github/alexvg01/fuzzy-aire-cdmx/blob/main/notebooks/Aire_Difuso_CDMX.ipynb" target="_blank" rel="noopener"><span class="ic">📓</span><b>Cuaderno en Colab</b><small>Ejecutable · "Ejecutar todo"</small></a>
+      <a class="ent" href="https://github.com/alexvg01/fuzzy-aire-cdmx/tree/main/src" target="_blank" rel="noopener"><span class="ic">💻</span><b>Scripts</b><small>Motor difuso + pruebas (Python)</small></a>
+      <a class="ent" href="https://github.com/alexvg01/fuzzy-aire-cdmx/blob/main/data/calidad_aire_cdmx_diario_2015_2023.csv" target="_blank" rel="noopener"><span class="ic">📊</span><b>Datos abiertos</b><small>RAMA/SEDEMA · 3,073 días · CSV</small></a>
+      <a class="ent" href="#video"><span class="ic">🎬</span><b>Video (5 min)</b><small>Demostración de la solución</small></a>
+      <a class="ent" href="#app"><span class="ic">🧰</span><b>Herramienta</b><small>Python + NumPy · app interactiva</small></a>
     </div>
   </div>
 </div>
